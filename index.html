@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APEX // GLOBAL — 外贸独立站赛博遮罩原型</title>
+  <title>APEX — Global Engine</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     *, *::before, *::after {
@@ -17,7 +17,7 @@
       height: 100%;
       overflow: hidden;
       background-color: #0b0c0e;
-      font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -44,14 +44,13 @@
       overflow: hidden;
     }
 
-    /* WORLD 1: Legacy / Ordinary / Sterile Blueprint */
+    /* WORLD 1: Legacy / Static Surface */
     #world-legacy {
       background: radial-gradient(circle at 50% 45%, #1c1e22 0%, #101215 65%, #090a0c 100%);
       color: #8b919d;
       z-index: 1;
     }
 
-    /* Subtle noise texture on legacy layer */
     #world-legacy::after {
       content: "";
       position: absolute;
@@ -72,7 +71,6 @@
       will-change: clip-path;
     }
 
-    /* Scanline & subtle CRT texture strictly inside the future layer */
     #world-future::after {
       content: "";
       position: absolute;
@@ -97,7 +95,6 @@
       pointer-events: none;
     }
 
-    /* Top overlay canvas for RGB chromatic edge glow, sparks, and shockwave */
     #fx-canvas {
       position: absolute;
       inset: 0;
@@ -107,7 +104,6 @@
       pointer-events: none;
     }
 
-    /* Content container inside each world (pixel-aligned!) */
     .world-content {
       position: relative;
       z-index: 3;
@@ -116,14 +112,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: clamp(20px, 3vw, 40px) clamp(24px, 4.5vw, 64px);
+      padding: clamp(24px, 3.2vw, 44px) clamp(24px, 4.8vw, 72px);
     }
 
-    /* Editorial giant headline */
     .hero-title {
-      font-size: clamp(2.8rem, 8.2vw, 7.6rem);
-      line-height: 0.94;
-      letter-spacing: -0.045em;
+      font-size: clamp(3.2rem, 9vw, 8.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.048em;
       font-weight: 800;
       text-transform: uppercase;
     }
@@ -140,31 +135,25 @@
         0 0 70px rgba(0, 240, 255, 0.2);
     }
 
-    .future-cyan {
-      color: #00f0ff;
-      text-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
-    }
-
-    /* Subtle glitch jitter on future headline when moving fast */
     .glitch-active {
       text-shadow:
         -3px 0 rgba(255, 30, 66, 0.85),
         3px 0 rgba(0, 240, 255, 0.85);
     }
 
-    /* Interactive Control Dock (always above both worlds) */
+    /* Ultra-minimal Control Dock */
     #control-dock {
       position: fixed;
-      top: clamp(16px, 2.6vw, 32px);
-      right: clamp(16px, 4vw, 56px);
+      top: clamp(20px, 2.8vw, 38px);
+      right: clamp(20px, 4.8vw, 72px);
       z-index: 30;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px;
+      gap: 4px;
+      padding: 4px;
       border-radius: 999px;
-      background: rgba(8, 11, 15, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(8, 11, 15, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       cursor: pointer;
@@ -172,16 +161,17 @@
 
     .dock-btn {
       font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      padding: 6px 12px;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      padding: 6px 11px;
       border-radius: 999px;
       border: none;
       background: transparent;
-      color: rgba(255, 255, 255, 0.62);
+      color: rgba(255, 255, 255, 0.5);
       cursor: pointer;
       transition: all 0.2s ease;
       white-space: nowrap;
+      text-transform: uppercase;
     }
 
     .dock-btn:hover {
@@ -223,7 +213,7 @@
     @media (max-width: 640px) {
       #control-dock {
         top: auto;
-        bottom: 14px;
+        bottom: 16px;
         right: 50%;
         transform: translateX(50%);
       }
@@ -235,7 +225,7 @@
   </style>
 </head>
 <body>
-  <!-- SVG ClipPath Definition (updated every frame at 60fps) -->
+  <!-- SVG ClipPath Definition -->
   <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
     <defs>
       <clipPath id="rift-clip" clipPathUnits="userSpaceOnUse">
@@ -248,20 +238,20 @@
     </defs>
   </svg>
 
-  <!-- Prototype Mode Switcher -->
-  <div id="control-dock" title="切换遮罩风格或全屏引爆">
-    <button class="dock-btn active" data-mode="liquid">液态裂缝</button>
-    <button class="dock-btn" data-mode="glitch">故障撕裂</button>
-    <button class="dock-btn" data-mode="xray">义眼扫描</button>
-    <span style="width:1px; height:14px; background:rgba(255,255,255,0.16); margin:0 2px;"></span>
-    <button class="dock-btn" id="btn-detonate">全屏引爆</button>
+  <!-- Minimal Mode Switcher -->
+  <div id="control-dock">
+    <button class="dock-btn active" data-mode="liquid">LIQUID</button>
+    <button class="dock-btn" data-mode="glitch">GLITCH</button>
+    <button class="dock-btn" data-mode="xray">SCAN</button>
+    <span style="width:1px; height:12px; background:rgba(255,255,255,0.14); margin:0 2px;"></span>
+    <button class="dock-btn" id="btn-detonate">EXPAND</button>
   </div>
 
   <!-- Custom Cyber Cursor HUD -->
   <div id="cursor-reticle">
     <div style="position:relative; width:28px; height:28px; margin:-14px 0 0 -14px;">
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-        <circle cx="14" cy="14" r="10" stroke="#00F0FF" stroke-width="1" stroke-dasharray="3 3" opacity="0.85"/>
+        <circle cx="14" cy="14" r="10" stroke="#00F0FF" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>
         <line x1="14" y1="0" x2="14" y2="6" stroke="#D4FF00" stroke-width="1.2"/>
         <line x1="14" y1="22" x2="14" y2="28" stroke="#D4FF00" stroke-width="1.2"/>
         <line x1="0" y1="14" x2="6" y2="14" stroke="#D4FF00" stroke-width="1.2"/>
@@ -273,168 +263,144 @@
         left:24px;
         top:20px;
         font-size:10px;
-        line-height:1.25;
+        letter-spacing:0.08em;
         color:#00F0FF;
         white-space:nowrap;
-        text-shadow:0 0 8px rgba(0,240,255,0.6);
-        opacity:0.9;
-      ">X:0000 Y:0000<br/>RIFT:ACTIVE</div>
+        text-shadow:0 0 8px rgba(0,240,255,0.55);
+        opacity:0.85;
+      ">0000 · 0000</div>
     </div>
   </div>
 
   <!-- Main Dual-World Interactive Stage -->
   <main id="stage">
-    <!-- ============================================================ -->
-    <!-- LAYER 1: LEGACY / ORDINARY WORLD (Default when not hovering) -->
-    <!-- ============================================================ -->
-    <section id="world-legacy" class="world-layer" aria-label="旧时代模板外贸网站">
+    <!-- LAYER 1: SURFACE / LEGACY -->
+    <section id="world-legacy" class="world-layer">
       <canvas id="canvas-legacy" class="bg-canvas"></canvas>
 
       <div class="world-content">
-        <!-- Top Header -->
         <header class="flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-7 h-7 border border-white/20 flex items-center justify-center font-mono-tech text-xs text-neutral-400">
               A/
             </div>
-            <div>
-              <div class="font-mono-tech text-xs tracking-[0.22em] text-neutral-300 font-semibold">APEX // GLOBAL</div>
-              <div class="font-mono-tech text-[10px] tracking-[0.16em] text-neutral-500">EXPORT WEB ENGINEERING</div>
-            </div>
+            <span class="font-mono-tech text-xs tracking-[0.26em] text-neutral-300 font-semibold">APEX</span>
           </div>
-          <div class="hidden md:flex items-center gap-8 font-mono-tech text-xs tracking-[0.16em] text-neutral-500 mr-72">
-            <span>01 / CASE STUDIES</span>
-            <span>02 / ARCHITECTURE</span>
-            <span>03 / CONTACT</span>
-          </div>
+          <nav class="hidden md:flex items-center gap-9 font-mono-tech text-[11px] tracking-[0.2em] text-neutral-500 mr-72">
+            <span>WORK</span>
+            <span>ENGINE</span>
+            <span>CONTACT</span>
+          </nav>
         </header>
 
-        <!-- Center Hero -->
         <div class="max-w-5xl my-auto">
-          <div class="font-mono-tech text-xs tracking-[0.28em] text-neutral-500 mb-5 flex items-center gap-3">
-            <span class="inline-block w-8 h-[1px] bg-neutral-600"></span>
-            <span>STATUS: LEGACY_TEMPLATE_2016</span>
+          <div class="font-mono-tech text-[11px] tracking-[0.3em] text-neutral-500 mb-6 flex items-center gap-3">
+            <span class="inline-block w-6 h-[1px] bg-neutral-600"></span>
+            <span>GEN 01</span>
           </div>
 
           <h1 class="hero-title text-neutral-300">
-            <span class="block">ORDINARY</span>
-            <span class="block legacy-stroke">EXPORT SITE.</span>
+            <span class="block">STATIC</span>
+            <span class="block legacy-stroke">SURFACE.</span>
           </h1>
 
-          <p class="mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-neutral-400 font-normal">
-            外贸网站还停留在十年前的公模时代？加载缓慢、审美陈旧、毫无辨识度——海外大采购商平均 <span class="text-neutral-200 font-mono-tech">3.2s</span> 就会关闭页面。
+          <p class="mt-7 text-sm sm:text-base tracking-wide text-neutral-500 font-normal">
+            Conventional web architecture.
           </p>
 
-          <div class="mt-8 flex flex-wrap items-center gap-4">
-            <div class="font-mono-tech text-xs tracking-[0.18em] px-5 py-3 border border-neutral-700 text-neutral-400">
-              [ 移动鼠标 · 撕开维度裂缝 ]
-            </div>
-            <div class="font-mono-tech text-xs tracking-[0.14em] text-neutral-500">
-              点击屏幕任意处可全屏引爆切换 →
-            </div>
+          <div class="mt-9">
+            <span class="inline-block font-mono-tech text-[11px] tracking-[0.22em] px-6 py-3 border border-neutral-700/80 text-neutral-400">
+              EXPLORE
+            </span>
           </div>
         </div>
 
-        <!-- Bottom Telemetry Bar -->
-        <footer class="flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-5 font-mono-tech text-xs">
-          <div class="flex flex-wrap gap-x-8 gap-y-2 text-neutral-500">
+        <footer class="flex items-end justify-between border-t border-white/10 pt-5 font-mono-tech">
+          <div class="flex gap-10 sm:gap-14">
             <div>
-              <span class="block text-[10px] tracking-[0.18em] text-neutral-600">LOAD SPEED</span>
-              <span class="text-neutral-400">4.8s (SLOW)</span>
+              <span class="block text-[10px] tracking-[0.22em] text-neutral-600">LATENCY</span>
+              <span class="text-sm text-neutral-400">4.8s</span>
             </div>
             <div>
-              <span class="block text-[10px] tracking-[0.18em] text-neutral-600">GOOGLE SEO</span>
-              <span class="text-neutral-400">42 / 100</span>
+              <span class="block text-[10px] tracking-[0.22em] text-neutral-600">INDEX</span>
+              <span class="text-sm text-neutral-400">42</span>
             </div>
             <div>
-              <span class="block text-[10px] tracking-[0.18em] text-neutral-600">BRAND IMPRESSION</span>
-              <span class="text-neutral-400">FORGETTABLE</span>
+              <span class="block text-[10px] tracking-[0.22em] text-neutral-600">REACH</span>
+              <span class="text-sm text-neutral-400">LOCAL</span>
             </div>
           </div>
-          <div class="text-[11px] tracking-[0.2em] text-neutral-600 hidden sm:block">
-            HOVER TO UPGRADE REALITY // 001
+          <div class="text-[10px] tracking-[0.24em] text-neutral-600 hidden sm:block">
+            MOVE / CLICK
           </div>
         </footer>
       </div>
     </section>
 
-    <!-- ================================================================ -->
-    <!-- LAYER 2: FUTURE FLAGSHIP WORLD (Revealed inside the cyber rift)  -->
-    <!-- ================================================================ -->
-    <section id="world-future" class="world-layer" aria-label="未来旗舰级出海独立站">
+    <!-- LAYER 2: FUTURE FLAGSHIP -->
+    <section id="world-future" class="world-layer">
       <canvas id="canvas-future" class="bg-canvas"></canvas>
 
       <div class="world-content">
-        <!-- Top Header (pixel-identical positions, high-contrast cyber styling) -->
         <header class="flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-7 h-7 bg-[#d4ff00] text-[#040608] flex items-center justify-center font-mono-tech text-xs font-extrabold">
               A/
             </div>
-            <div>
-              <div class="font-mono-tech text-xs tracking-[0.22em] text-white font-bold">APEX // GLOBAL</div>
-              <div class="font-mono-tech text-[10px] tracking-[0.16em] text-[#00f0ff]">NEXT-GEN REVENUE ENGINE</div>
-            </div>
+            <span class="font-mono-tech text-xs tracking-[0.26em] text-white font-bold">APEX</span>
           </div>
-          <div class="hidden md:flex items-center gap-8 font-mono-tech text-xs tracking-[0.16em] text-cyan-200/80 mr-72">
-            <span>01 / CASE STUDIES</span>
-            <span>02 / ARCHITECTURE</span>
-            <span>03 / CONTACT</span>
-          </div>
+          <nav class="hidden md:flex items-center gap-9 font-mono-tech text-[11px] tracking-[0.2em] text-cyan-200/80 mr-72">
+            <span>WORK</span>
+            <span>ENGINE</span>
+            <span>CONTACT</span>
+          </nav>
         </header>
 
-        <!-- Center Hero (pixel-aligned with Legacy Hero!) -->
         <div class="max-w-5xl my-auto">
-          <div class="font-mono-tech text-xs tracking-[0.28em] text-[#00f0ff] mb-5 flex items-center gap-3">
-            <span class="inline-block w-8 h-[2px] bg-[#d4ff00]"></span>
-            <span>STATUS: FLAGSHIP_PROTOCOL_2026 // OVERDRIVE</span>
+          <div class="font-mono-tech text-[11px] tracking-[0.3em] text-[#00f0ff] mb-6 flex items-center gap-3">
+            <span class="inline-block w-6 h-[2px] bg-[#d4ff00]"></span>
+            <span>GEN 02 // OVERDRIVE</span>
           </div>
 
           <h1 id="future-headline" class="hero-title text-white">
-            <span class="block">BUILT TO</span>
-            <span class="block future-glow-lime">DOMINATE.</span>
+            <span class="block">GLOBAL</span>
+            <span class="block future-glow-lime">ENGINE.</span>
           </h1>
 
-          <p class="mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-cyan-50/90 font-normal">
-            顶级赛博视觉冲击 × <span class="text-[#d4ff00] font-mono-tech font-semibold">0.3s</span> 全球边缘极速加载 × 原生谷歌 SEO 架构——让海外采购商第一眼就锁定你的品牌。
+          <p class="mt-7 text-sm sm:text-base tracking-wide text-cyan-100/85 font-normal">
+            Sub-second edge. Engineered for global scale.
           </p>
 
-          <div class="mt-8 flex flex-wrap items-center gap-4">
-            <div class="font-mono-tech text-xs tracking-[0.18em] px-5 py-3 bg-[#d4ff00] text-[#050608] font-bold">
-              BOOK YOUR FLAGSHIP →
-            </div>
-            <div class="font-mono-tech text-xs tracking-[0.14em] text-[#00f0ff]">
-              GLOBAL CDN · MULTILINGUAL · HIGH-CONVERSION
-            </div>
+          <div class="mt-9">
+            <span class="inline-block font-mono-tech text-[11px] tracking-[0.22em] px-6 py-3 bg-[#d4ff00] text-[#050608] font-bold">
+              INITIATE →
+            </span>
           </div>
         </div>
 
-        <!-- Bottom Telemetry Bar -->
-        <footer class="flex flex-wrap items-end justify-between gap-4 border-t border-cyan-400/25 pt-5 font-mono-tech text-xs">
-          <div class="flex flex-wrap gap-x-8 gap-y-2">
+        <footer class="flex items-end justify-between border-t border-cyan-400/20 pt-5 font-mono-tech">
+          <div class="flex gap-10 sm:gap-14">
             <div>
-              <span class="block text-[10px] tracking-[0.18em] text-cyan-300/60">LOAD SPEED</span>
-              <span class="text-[#d4ff00] font-bold">0.3s (GLOBAL EDGE)</span>
+              <span class="block text-[10px] tracking-[0.22em] text-cyan-300/55">LATENCY</span>
+              <span class="text-sm text-[#d4ff00] font-bold">0.3s</span>
             </div>
             <div>
-              <span class="block text-[10px] tracking-[0.18em] text-cyan-300/60">CORE WEB VITALS</span>
-              <span class="text-[#00f0ff] font-bold">100 / 100</span>
+              <span class="block text-[10px] tracking-[0.22em] text-cyan-300/55">INDEX</span>
+              <span class="text-sm text-[#00f0ff] font-bold">100</span>
             </div>
             <div>
-              <span class="block text-[10px] tracking-[0.18em] text-cyan-300/60">QUALIFIED INQUIRIES</span>
-              <span class="text-white font-bold">+340% LIFT</span>
+              <span class="block text-[10px] tracking-[0.22em] text-cyan-300/55">REACH</span>
+              <span class="text-sm text-white font-bold">GLOBAL</span>
             </div>
           </div>
-          <div class="text-[11px] tracking-[0.2em] text-[#d4ff00] hidden sm:block">
-            REALITY BREACHED // CLICK TO TOGGLE
+          <div class="text-[10px] tracking-[0.24em] text-[#d4ff00]/80 hidden sm:block">
+            CLICK TO RESET
           </div>
         </footer>
       </div>
     </section>
 
-    <!-- ================================================================ -->
-    <!-- LAYER 3: CHROMATIC RIFT RIM, GLOW, SPARKS & SHOCKWAVE CANVAS     -->
-    <!-- ================================================================ -->
+    <!-- LAYER 3: CHROMATIC RIFT RIM, SPARKS & SHOCKWAVE -->
     <canvas id="fx-canvas"></canvas>
   </main>
 
@@ -534,13 +500,13 @@
         if (isDetonated) {
           targetRadius = Math.hypot(W, H) * 1.15;
           btnDetonate.classList.add('detonate-active');
-          btnDetonate.textContent = '还原裂缝';
+          btnDetonate.textContent = 'RESET';
           spawnShockwave(smooth.x, smooth.y, '#d4ff00');
           spawnShockwave(smooth.x, smooth.y, '#00f0ff', 14);
         } else {
           targetRadius = W < 640 ? 115 : 175;
           btnDetonate.classList.remove('detonate-active');
-          btnDetonate.textContent = '全屏引爆';
+          btnDetonate.textContent = 'EXPAND';
           spawnShockwave(smooth.x, smooth.y, '#ff1e42');
         }
       }
@@ -1059,7 +1025,7 @@
 
         // Update Custom Cursor Reticle
         reticleEl.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0)`;
-        hudTextEl.innerHTML = `X:${String(Math.round(mouse.x)).padStart(4, '0')} Y:${String(Math.round(mouse.y)).padStart(4, '0')}<br/>${isDetonated ? 'REALITY:FULL' : 'RIFT:' + mode.toUpperCase()}`;
+        hudTextEl.textContent = `${String(Math.round(mouse.x)).padStart(4, '0')} · ${String(Math.round(mouse.y)).padStart(4, '0')}`;
 
         // Render both worlds + FX rim
         drawLegacyBg(t);
